@@ -1,6 +1,6 @@
-This document describes the runtime architecture of Spring XD 1.0.2 and the core components and used for processing data.
+This document describes the runtime architecture of Spring XD 1.0.3 and the core components and used for processing data.
 
 Use the sidebar to navigate the various sections of the documentation.
 
-The documentation on the wiki reflects the state of the 1.0.x branch and the latest released version it applies to is 1.0.2.RELEASE.
+The documentation on the wiki reflects the state of the 1.0.x branch and the latest released version it applies to is 1.0.3.RELEASE.
 
