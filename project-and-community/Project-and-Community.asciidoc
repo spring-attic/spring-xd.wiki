@@ -9,3 +9,22 @@ Please use the tag http://stackoverflow.com/questions/tagged/spring-xd[`spring-x
 
 == Improve Spring XD
 Submit issue and feature requests on https://jira.springsource.org/browse/XD[JIRA] or https://github.com/springsource/spring-xd/issues[GitHub Issues]
+
+When creating new JIRA/GitHub issues, it'd be beneficial if the following details (as applicable) were included in the issue description.
+
+* *Version*
+** XD Version Number
+** OS & Version Number
+* *Describe The Problem*
+** In general, problem description should match this pattern: _"I expected behavior A, but, I observed behavior B instead"_
+* *Describe XD Deployment*
+** SingleNode or Distributed?
+** If distributed: number of _xd-admin's_ and number of _xd-container's_?
+* *Describe Other Components*
+** ZooKeeper deployment
+** RabbitMQ deployment
+** Hadoop deployment
+** RDBMS
+* *Attachments*
+** Stack trace or error messages
+** Test cases or prototypes
