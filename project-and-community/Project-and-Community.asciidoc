@@ -5,7 +5,7 @@ Follow our link:Getting-Started[Getting Started Guide] to kick the tires of Spri
 We encourage contributions to Spring XD. Please see the link:Contribute[Contribution Guide] for details. If you want to contribute/fix this project's documentation, be sure to read our link:Documentation-Contribution-Checklist[guidelines].
 
 == Ask Questions
-Please use the tag http://stackoverflow.com/questions/tagged/spring-xd[`spring-xd`] to ask questions in StackOverflow.
+Please use the tag http://stackoverflow.com/questions/tagged/spring-xd[`spring-xd`] to ask questions on StackOverflow.
 
 == Improve Spring XD
 Submit issue and feature requests on https://jira.springsource.org/browse/XD[JIRA] or https://github.com/springsource/spring-xd/issues[GitHub Issues]
@@ -24,7 +24,6 @@ When creating new JIRA/GitHub issues, it'd be beneficial if the following detail
 ** If Distributed:
 *** How it is deployed? (your own deployment, YARN, Docker, or other?)
 *** Number of _xd-admin's_ and _xd-container's_?
-
 * *Describe Other Components*
 ** Transport: Rabbit, Redis, or Kafka
 ** ZooKeeper deployment
