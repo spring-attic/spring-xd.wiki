@@ -5,7 +5,7 @@ Follow our link:Getting-Started[Getting Started Guide] to kick the tires of Spri
 We encourage contributions to Spring XD. Please see the link:Contribute[Contribution Guide] for details. If you want to contribute/fix this project's documentation, be sure to read our link:Documentation-Contribution-Checklist[guidelines].
 
 == Ask Questions
-Please use the tag http://stackoverflow.com/questions/tagged/spring-xd[`spring-xd`] to ask questions.
+Please use the tag http://stackoverflow.com/questions/tagged/spring-xd[`spring-xd`] to ask questions in StackOverflow.
 
 == Improve Spring XD
 Submit issue and feature requests on https://jira.springsource.org/browse/XD[JIRA] or https://github.com/springsource/spring-xd/issues[GitHub Issues]
@@ -13,16 +13,21 @@ Submit issue and feature requests on https://jira.springsource.org/browse/XD[JIR
 When creating new JIRA/GitHub issues, it'd be beneficial if the following details (as applicable) were included in the issue description.
 
 * *Version*
-** XD Version Number
-** OS & Version Number
+** Spring XD Version
+** OS & Version
+** Java Version
 * *Describe The Problem*
+** If it appears to be a bug, list the steps to reproduce the problem.
 ** In general, problem description should match this pattern: _"I expected behavior A, but, I observed behavior B instead"_
 * *Describe XD Deployment*
 ** SingleNode or Distributed?
-** If distributed: number of _xd-admin's_ and number of _xd-container's_?
+** If Distributed:
+*** How it is deployed? (your own deployment, YARN, Docker, or other?)
+*** Number of _xd-admin's_ and _xd-container's_?
+
 * *Describe Other Components*
+** Transport: Rabbit, Redis, or Kafka
 ** ZooKeeper deployment
-** RabbitMQ deployment
 ** Hadoop deployment
 ** RDBMS
 * *Attachments*
