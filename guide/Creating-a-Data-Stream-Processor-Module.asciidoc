@@ -277,8 +277,11 @@ This sets up Spark streaming receiver (in case of processor and sink) in spark c
 
 It is important to note that the MessageBusReceiver, streaming processor computation and the MessageBusSender run on **Spark cluster**.
 
-
 image::images/sparkstreaming.png[Spring XD spark streaming modules and data partitioning, width=500]
+
+==== Data loss and recovery
+
+The current implementation of the spark streaming supports `automatic failover` capability on `spark driver failure` by re-deploying the spark streaming module but the streaming receiver (MessageBus receiver)  implementation `isn't reliable` yet. (There could be data loss in case of receiver worker node failure). In the upcoming release, we will have a reliable receiver https://jira.spring.io/browse/XD-2748[implementation].
 
 == Module Type Conversion
 
