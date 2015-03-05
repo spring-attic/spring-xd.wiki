@@ -73,13 +73,13 @@ This is unconditional; the data in the +ERRORS LIST+ is in "bus" format; again, 
 NOTE: When moving errored messages back to the main stream, it is important to understand that these messages contain binary data and are unlikely to survive conversion to and from +Unicode+ (such as with Java +String+ variables). If you use Java to move these messages, we recommend that you use a +RedisTemplate+ configured as follows:
 
     <bean id="redisTemplate"
-	         class="org.springframework.data.redis.core.RedisTemplate">
-        <property name="connectionFactory" ref="jedisConnectionFactory" />
-        <property name="keySerializer">
-          <bean
-			class="org.springframework.data.redis.serializer.StringRedisSerializer" />
-        </property>
-        <property name="enableDefaultSerializer" value="false" />
+             class="org.springframework.data.redis.core.RedisTemplate">
+	  <property name="connectionFactory" ref="jedisConnectionFactory" />
+      <property name="keySerializer">
+        <bean
+          class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+      </property>
+      <property name="enableDefaultSerializer" value="false" />
     </bean>
 
 or
