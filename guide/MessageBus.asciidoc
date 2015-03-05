@@ -68,7 +68,41 @@ NOTE: This just sets up the DLQ and binding, you still need to set a policy to e
 
 When Redis is the transport, the failed messages (after retries are exhausted) are +LPUSH+ed to a +LIST ERRORS:<stream>.n+ (e.g. +ERRORS:foo.1+ in the above example in the _RabbitMQ Message Bus_ section).
 
-This is unconditional; the data in the +ERRORS LIST+ is in "bus" format; again, some external mechanism would be needed to move the data from the ERRORS LIST back to the bus's foo.1 LIST.
+This is unconditional; the data in the +ERRORS LIST+ is in "bus" format; again, as with the RabbitMQ Message Bus, some external mechanism would be needed to move the data from the ERRORS LIST back to the bus's foo.1 LIST.
+
+NOTE: When moving errored messages back to the main stream, it is important to understand that these messages contain binary data and are unlikely to survive conversion to and from +Unicode+ (such as with Java +String+ variables). If you use Java to move these messages, we recommend that you use a +RedisTemplate+ configured as follows:
+
+    <bean id="redisTemplate" class="org.springframework.data.redis.core.RedisTemplate">
+        <property name="connectionFactory" ref="jedisConnectionFactory" />
+        <property name="keySerializer">
+            <bean class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+        </property>
+        <property name="enableDefaultSerializer" value="false" />
+    </bean>
+
+or
+
+	@Bean
+	public RedisTemplate<String, byte[]> redisTemplate() {
+		RedisTemplate<String, byte[]> template = new RedisTemplate<String, byte[]>();
+		template.setConnectionFactory(connectionFactory());
+		template.setKeySerializer(new StringRedisSerializer());
+		template.setEnableDefaultSerializer(false);
+		return template;
+	}
+
+This enables the message payload to be retained as +byte[]+ with no conversion; you would then use something like...
+
+    byte[] errorEvt = redisTemplate.opsForList().rightPop(errorQueue);
+    redisTemplate.opsForList().leftPush(destinationQueue, errorEvt);
+
+
+If, after moving a message, you see an error such as:
+
+    redis.RedisMessageBus$ReceivingHandler - Could not convert message: EFBFBD...
+
+This is a sure sign that a +UTF-8 -> Unicode -> UTF-8+ conversion was performed on the message.
+
 
 [[rabbitssl]]
 === Rabbit Message Bus Secure Sockets Layer (SSL)
