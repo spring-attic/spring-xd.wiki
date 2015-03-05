@@ -1,0 +1,35 @@
+If you are using Red Hat Enterprise Linux or CentOS version 6.x you can install _Spring XD_ using our RPM package. As root run the following commands: 
+
+[source,bash]
+----
+wget https://repo.spring.io/libs-release-local/org/springframework/xd/spring-xd/1.1.0.RELEASE/spring-xd-1.1.0.RELEASE-2.noarch.rpm
+rpm -ivh spring-xd-1.1.0.RELEASE-2.noarch.rpm
+----
+
+This installs _Spring XD_ and init.d services for managing Admin Server and Container runtimes. 
+
+Before you can run Admin Server and Container you will need to install and start distributed components like a relational database (HSQL, MySQL, Postgres or similar) a messaging transport like Redis, RabbitMQ or Apache Kafka and Apache Zookeeper. See link:Running-Distributed-Mode#running-distributed-mode[Running Distributed Mode] for details on setting up a distributed runtime. 
+
+After distributed component are configured, Admin Server and Container can be started as follows:
+
+[source,bash]
+----
+service spring-xd-admin start
+service spring-xd-container start
+----
+
+You can configure arguments to spring-xd-admin and spring-xd-container like hadoop version and admin and amanagement ports by setting them in /etc/sysconfig/spring-xd. For example to run spring-xd-container with Pivotal HD as the Hadoop distro update this property in /etc/sysconfig/spring-xd:
+
+[source,bash]
+----
+# The Hadoop distribution to be used for HDFS access
+# [hadoop25 | hadoop26 | phd21 | cdh5 | hdp22]
+HADOOP_DISTRO=phd21
+----
+
+To stop _Spring XD_
+[source,bash]
+----
+service spring-xd-admin stop
+service spring-xd-container stop
+----
