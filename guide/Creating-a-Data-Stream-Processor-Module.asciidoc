@@ -215,7 +215,7 @@ stream create sparkstream3 --definition "tap:mainstream:filter1 > spark-streamin
 ```
 In the above set of streams, consider a primary stream that collects data `one at a time` from various sensors and stores that `raw` data into HDFS, after only same basic filtering. At the same time, there are a few other streams that perform analytics on the data being collected at `micro-batch level`. Here, the tapped stream’s source can be reliable or durable based on the `messagebus` implementation, and this data is processed (at the micro batch level) by the Spark Streaming module. This allows the developer to choose the stream data processing based on the use case.
 
-== Writing a spark streaming module
+==== Writing a spark streaming module
 
 Spring XD provides **Java** and **Scala** based interfaces which expose a `process` method that the spark streaming developer would implement. This method processes the input DStream received by the spark streaming `receiver`. In case of XD processor module this method would return an output DStream. In case of XD sink module, it would write the computed data into file system, HDFS etc., (for example saveAsTextFiles(), saveAsHadoopFiles() using Spark APIs).
 
@@ -269,7 +269,7 @@ Developer can extend this to provide more custom command line options. By defaul
 
 If you are using **Java7** to run Spring XD, then make sure to set the **JAVA_OPTS** to increase `-XX:MaxPermSize` to avoid `PermGen` issue on the XD container where the spark driver would be running.
 
-== How this works
+==== How this works
 
 When a spark streaming processor (a processor or a sink) that implements `Processor` interface above is deployed, the `SparkDriver` sets up the streaming context and runs as an XD module inside the **XD container**. 
 
@@ -283,7 +283,7 @@ image::images/sparkstreaming.png[Spring XD spark streaming modules and data part
 
 The current implementation of the spark streaming supports `automatic failover` capability on `spark driver failure` by re-deploying the spark streaming module but the streaming receiver (MessageBus receiver)  implementation `isn't reliable` yet. (There could be data loss in case of receiver worker node failure). In the upcoming release, we will have a reliable receiver https://jira.spring.io/browse/XD-2748[implementation].
 
-== Module Type Conversion
+==== Module Type Conversion
 
 Spark streaming modules avail the out of the box module type conversion support from Spring XD. A spark streaming processor module can specify `inputType` and `outputType` while a spark streaming sink module can specify `inputType` to denote the `contentType` of the incoming/outgoing messages before they get ingested into/written out of spark streaming module.
 
@@ -295,7 +295,7 @@ stream create sparkstream3 --definition "tap:mainstream:filter1 > spark-streamin
 ```
 For info on module type conversion, please refer https://github.com/spring-projects/spring-xd/wiki/Type-conversion[here]
 
-== XD processor module examples
+==== XD processor module examples
 
 Java based implementation
 
