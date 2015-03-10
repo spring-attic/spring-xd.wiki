@@ -355,7 +355,7 @@ xd:>stream create foo --definition "http | filter --expression=\"'${xd.stream.na
 will only let messages that read "foo" pass through.
 ====
 
-[module_values]]
+[[module_values]]
 ==== How module options are resolved
 As we've seen so far, a module is a re-usable Spring Integration or Spring Batch application context that can be dynamically configured through the use of *module options*.
 
