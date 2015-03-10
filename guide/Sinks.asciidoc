@@ -740,7 +740,7 @@ while True:
 
 [NOTE]
 ====
-Spring XD provides additional Python programming support for handling basic stream processing, as shown above, see link:link:Creating-a-Python-Module[creating a Python module]. 
+Spring XD provides additional Python programming support for handling basic stream processing, as shown above, see link:Creating-a-Python-Module[creating a Python module]. 
 ====
 
 //^sink.shell
