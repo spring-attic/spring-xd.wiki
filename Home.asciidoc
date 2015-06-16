@@ -1,6 +1,6 @@
 Welcome to *Spring XD* - a unified, distributed, and extensible system for data ingestion, real time analytics, batch processing, and data export.
 
-The documentation on the wiki reflects the state of the master branch and the latest released version it applies to is 1.1.0.RELEASE
+The documentation on the wiki reflects the state of the master branch and the latest released version it applies to is 1.2.0.RELEASE
 
 [width="80%",cols="3,^2,^2,10",options="header"]
 |=========================================================
