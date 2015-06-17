@@ -31,7 +31,7 @@ You can configure arguments to spring-xd-admin and spring-xd-container like hado
 HADOOP_DISTRO=phd21
 ----
 
-NOTE: The 1.1.3 version has the following Hadoop distribution options: + [hadoop25 | hadoop26 | phd21 | cdh5 | hdp22]
+NOTE: The Spring XD 1.1.3 version has the following Hadoop distribution options:  [hadoop25 | hadoop26 | phd21 | cdh5 | hdp22]
 
 To stop _Spring XD_
 [source,bash]
