@@ -1,6 +1,6 @@
 If you are using Red Hat Enterprise Linux or CentOS version 6.x you can install _Spring XD_ using our RPM package. 
 
-As root run the following commands: 
+As root run the following commands to install Spring XD version 1.2: 
 
 [source,bash]
 ----
