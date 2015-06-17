@@ -22,7 +22,7 @@ service spring-xd-admin start
 service spring-xd-container start
 ----
 
-You can configure arguments to spring-xd-admin and spring-xd-container like hadoop version and admin and management ports by setting them in /etc/sysconfig/spring-xd. For example to run spring-xd-container with Pivotal HD as the Hadoop distro update this property in /etc/sysconfig/spring-xd:
+You can configure arguments to spring-xd-admin and spring-xd-container like hadoop version and admin and management ports by setting them in /etc/sysconfig/spring-xd. For example to run spring-xd-container with Pivotal HD 2.1 as the Hadoop distro update this property in /etc/sysconfig/spring-xd:
 
 [source,bash]
 ----
