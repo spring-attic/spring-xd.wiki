@@ -16,7 +16,7 @@ rpm -ivh spring-xd-1.2.1.RELEASE-1.noarch.rpm
 
 For an upgrade run the following command as root to upgrade Spring XD to version 1.2.1: 
 
-NOTE: If you have modified any config files in the `xd/config` directory you should make a backup copy of these files and then apply the same changes after the upgrade.
+WARN: If you have modified any config files in the `xd/config` directory you should make a backup copy of these files and then apply the same changes after the upgrade.
 
 [source,bash]
 ----
