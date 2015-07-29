@@ -9,7 +9,7 @@ As root run the following command to download the RPM for Spring XD version 1.2.
 wget https://repo.spring.io/libs-release-local/org/springframework/xd/spring-xd/1.2.1.RELEASE/spring-xd-1.2.1.RELEASE-1.noarch.rpm
 ----
 
-If you are upgrading and existing install jump to [Version Upgrade](#wiki-version-upgrade)
+If you are upgrading and existing install jump to  link:#version-upgrade[Version Upgrade]
 
 ==== New Install
 
