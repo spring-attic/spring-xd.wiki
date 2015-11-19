@@ -2,27 +2,25 @@ If you are using Red Hat Enterprise Linux or CentOS version 6.x you can install 
 
 ==== Download the RPM
 
-As root run the following command to download the RPM for Spring XD version 1.2.1: 
+As root run the following command to download the RPM for Spring XD version 1.3.0: 
 
 [source,bash]
 ----
-wget https://repo.spring.io/libs-release-local/org/springframework/xd/spring-xd/1.2.1.RELEASE/spring-xd-1.2.1.RELEASE-1.noarch.rpm
+wget https://repo.spring.io/libs-release-local/org/springframework/xd/spring-xd/1.3.0.RELEASE/spring-xd-1.3.0.RELEASE-1.noarch.rpm
 ----
 
 If you are upgrading an existing install jump to link:#version-upgrade[Version Upgrade]
 
 ==== New Install
 
-For a new install run the following command as root to install Spring XD version 1.2.1: 
+For a new install run the following command as root to install Spring XD version 1.3.0: 
 
 [source,bash]
 ----
-rpm -ivh spring-xd-1.2.1.RELEASE-1.noarch.rpm
+rpm -ivh spring-xd-1.3.0.RELEASE-1.noarch.rpm
 ----
 
 This installs _Spring XD_ and init.d services for managing Admin Server and Container runtimes. 
-
-NOTE: The 1.1.3 release is available at this link - https://repo.spring.io/libs-release-local/org/springframework/xd/spring-xd/1.1.3.RELEASE/spring-xd-1.1.3.RELEASE-1.noarch.rpm
 
 Before you can run Admin Server and Container you will need to install and start distributed components like a relational database (HSQL, MySQL, Postgres or similar) a messaging transport like Redis, RabbitMQ or Apache Kafka and Apache Zookeeper. See link:Running-Distributed-Mode#running-distributed-mode[Running Distributed Mode] for details on setting up a distributed runtime. 
 
@@ -34,16 +32,14 @@ service spring-xd-admin start
 service spring-xd-container start
 ----
 
-You can configure arguments to spring-xd-admin and spring-xd-container like hadoop version and admin and management ports by setting them in /etc/sysconfig/spring-xd. For example to run spring-xd-container with Pivotal HD 2.1 as the Hadoop distro update this property in /etc/sysconfig/spring-xd:
+You can configure arguments to spring-xd-admin and spring-xd-container like hadoop version and admin and management ports by setting them in `/etc/sysconfig/spring-xd`. For example to run spring-xd-container with Pivotal HD 2.1 as the Hadoop distro update this property in `/etc/sysconfig/spring-xd`:
 
 [source,bash]
 ----
 # The Hadoop distribution to be used for HDFS access
-# [hadoop26 | phd21 | phd30 | cdh5 | hdp22]
-HADOOP_DISTRO=phd21
+# [hadoop27 | phd21 | phd30 | cdh5 | hdp22]
+HADOOP_DISTRO=phd30
 ----
-
-NOTE: The Spring XD 1.1.3 version has the following Hadoop distribution options:  [hadoop25 | hadoop26 | phd21 | cdh5 | hdp22]
 
 To stop _Spring XD_
 [source,bash]
@@ -54,11 +50,29 @@ service spring-xd-container stop
 
 ==== Version Upgrade
 
-For an upgrade run the following command as root to upgrade Spring XD to version 1.2.1: 
+CAUTION: If you have modified any config files in the `/opt/pivotal/spring-xd/xd/config` directory you should make a backup copy of these files and then apply the same changes after the upgrade.
 
-CAUTION: If you have modified any config files in the `xd/config` directory you should make a backup copy of these files and then apply the same changes after the upgrade.
+NOTE: The Spring XD 1.3.0 version has Apache hadoop 2.7.1 (hadoop27) as the default Hadoop distribution supported, this can be changed in `/etc/sysconfig/spring-xd`
+
+First stop the Spring XD services by entering the following commands as root:
 
 [source,bash]
 ----
-rpm -Uvh spring-xd-1.2.1.RELEASE-1.noarch.rpm
+service spring-xd-admin stop
+service spring-xd-container stop
+----
+
+To perform the upgrade of Spring XD to version 1.3.0 run the following command as root: 
+
+[source,bash]
+----
+rpm -Uvh spring-xd-1.3.0.RELEASE-1.noarch.rpm
+----
+
+Now we can start the Spring XD services by entering the following commands as root:
+
+[source,bash]
+----
+service spring-xd-admin start
+service spring-xd-container start
 ----
