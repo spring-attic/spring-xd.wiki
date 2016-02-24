@@ -2,11 +2,11 @@ If you are using Red Hat Enterprise Linux or CentOS version 6.x you can install 
 
 ==== Download the RPM
 
-As root run the following command to download the RPM for Spring XD version 1.3.0: 
+As root run the following command to download the RPM for Spring XD version 1.3.1: 
 
 [source,bash]
 ----
-wget https://repo.spring.io/libs-release-local/org/springframework/xd/spring-xd/1.3.0.RELEASE/spring-xd-1.3.0.RELEASE-1.noarch.rpm
+wget https://repo.spring.io/libs-release-local/org/springframework/xd/spring-xd/1.3.1.RELEASE/spring-xd-1.3.1.RELEASE-1.noarch.rpm
 ----
 
 If you are upgrading an existing install jump to link:#version-upgrade[Version Upgrade]
@@ -17,7 +17,7 @@ For a new install run the following command as root to install Spring XD version
 
 [source,bash]
 ----
-rpm -ivh spring-xd-1.3.0.RELEASE-1.noarch.rpm
+rpm -ivh spring-xd-1.3.1.RELEASE-1.noarch.rpm
 ----
 
 This installs _Spring XD_ and init.d services for managing Admin Server and Container runtimes. 
@@ -62,11 +62,11 @@ service spring-xd-admin stop
 service spring-xd-container stop
 ----
 
-To perform the upgrade of Spring XD to version 1.3.0 run the following command as root: 
+To perform the upgrade of Spring XD to version 1.3.1 run the following command as root: 
 
 [source,bash]
 ----
-rpm -Uvh spring-xd-1.3.0.RELEASE-1.noarch.rpm
+rpm -Uvh spring-xd-1.3.1.RELEASE-1.noarch.rpm
 ----
 
 Now we can start the Spring XD services by entering the following commands as root:
